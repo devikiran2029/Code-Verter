@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CodeVerter – Programming Language Converter</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <div class="logo-icon">⚡</div>
+      <div class="logo-text">
+        <h1>CodeVerter</h1>
+        <span>v1.0.0 · mini-project</span>
+      </div>
+    </div>
+    <div class="badge">🤖 Powered by Claude AI</div>
+  </header>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><div class="stat-val" id="convCount">0</div><div class="stat-lbl">Conversions</div></div>
+    <div class="stat"><div class="stat-val" id="langCount">25</div><div class="stat-lbl">Languages</div></div>
+    <div class="stat"><div class="stat-val" id="lineCount">0</div><div class="stat-lbl">Lines Written</div></div>
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="controls">
+    <div class="lang-select-wrap">
+      <select class="lang-select" id="srcLang">
+        <option>Python</option><option>JavaScript</option><option>TypeScript</option>
+        <option>Java</option><option>C++</option><option>C#</option><option>C</option>
+        <option>Go</option><option>Rust</option><option>Swift</option><option>Kotlin</option>
+        <option>PHP</option><option>Ruby</option><option>Scala</option><option>R</option>
+        <option>MATLAB</option><option>Perl</option><option>Haskell</option><option>Lua</option>
+        <option>Dart</option><option>Elixir</option><option>F#</option><option>Clojure</option>
+        <option>Objective-C</option><option>Visual Basic</option>
+      </select>
+    </div>
+    <button class="swap-btn" onclick="swapLanguages()" title="Swap languages">⇄</button>
+    <div class="lang-select-wrap">
+      <select class="lang-select" id="tgtLang">
+        <option>JavaScript</option><option>Python</option><option>TypeScript</option>
+        <option>Java</option><option>C++</option><option>C#</option><option>C</option>
+        <option>Go</option><option>Rust</option><option>Swift</option><option>Kotlin</option>
+        <option>PHP</option><option>Ruby</option><option>Scala</option><option>R</option>
+        <option>MATLAB</option><option>Perl</option><option>Haskell</option><option>Lua</option>
+        <option>Dart</option><option>Elixir</option><option>F#</option><option>Clojure</option>
+        <option>Objective-C</option><option>Visual Basic</option>
+      </select>
+    </div>
+    <button class="convert-btn" id="convertBtn" onclick="convertCode()">
+      <span>⚡</span> Convert
+    </button>
+  </div>
+
+  <!-- ERROR -->
+  <div class="error-bar" id="errorBar" style="display:none">
+    <span>⚠️</span><span id="errorMsg"></span>
+  </div>
+
+  <!-- EDITOR GRID -->
+  <div class="editor-grid">
+
+    <!-- SOURCE PANEL -->
+    <div class="editor-panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <div class="dots">
+            <div class="dot dot-red"></div>
+            <div class="dot dot-yellow"></div>
+            <div class="dot dot-green"></div>
+          </div>
+          <span id="srcLabel">source.py</span>
+        </div>
+        <div class="panel-actions">
+          <button class="icon-btn" onclick="clearSource()">clear</button>
+          <button class="icon-btn" onclick="loadExample()">example</button>
+          <button class="icon-btn" onclick="copySource()">copy</button>
+        </div>
+      </div>
+      <div class="line-nums-wrap">
+        <div class="line-nums" id="srcLineNums">1</div>
+        <textarea class="code-area" id="srcCode"
+          placeholder="// Paste or type your source code here..."
+          oninput="updateLineNums(this,'srcLineNums'); updateStats();">def fibonacci(n):
+    if n <= 1:
+        return n
+    return fibonacci(n-1) + fibonacci(n-2)
+
+for i in range(10):
+    print("fib(" + str(i) + ") = " + str(fibonacci(i)))</textarea>
+      </div>
+      <div class="status-bar">
+        <span id="srcInfo">7 lines · Python</span>
+        <span class="status-ok">● ready</span>
+      </div>
+    </div>
+
+    <!-- TARGET PANEL -->
+    <div class="editor-panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <div class="dots">
+            <div class="dot dot-red"></div>
+            <div class="dot dot-yellow"></div>
+            <div class="dot dot-green"></div>
+          </div>
+          <span id="tgtLabel">output.js</span>
+        </div>
+        <div class="panel-actions">
+          <button class="icon-btn" onclick="copyTarget()">copy</button>
+          <button class="icon-btn" onclick="downloadTarget()">download</button>
+        </div>
+      </div>
+      <div class="line-nums-wrap" id="tgtWrap">
+        <div class="line-nums" id="tgtLineNums">1</div>
+        <textarea class="code-area" id="tgtCode"
+          placeholder="// Converted code will appear here..." readonly></textarea>
+      </div>
+      <div class="status-bar">
+        <span id="tgtInfo">0 lines · JavaScript</span>
+        <span id="tgtStatus" class="status-ok">● awaiting</span>
+      </div>
+    </div>
+
+  </div>
+
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
